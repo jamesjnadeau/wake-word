@@ -17,7 +17,7 @@ mkdir -p vendor/piper-sample-generator/models
 uv pip install -p $PY "setuptools<70" wheel pip
 uv pip install -p $PY piper-phonemize webrtcvad
 uv pip install -p $PY -e ./vendor/openWakeWord
-uv pip install -p $PY mutagen==1.47.0 torchinfo==1.8.0 torchmetrics==1.2.0 speechbrain==0.5.14 audiomentations==0.33.0 torch-audiomentations==0.11.0 acoustics==0.2.6 pronouncing==0.2.0 datasets==2.14.6 deep-phonemizer==0.0.19 soundfile onnx onnxscript
+uv pip install -p $PY mutagen==1.47.0 torchinfo==1.8.0 torchmetrics==1.2.0 speechbrain==0.5.14 audiomentations==0.33.0 torch-audiomentations==0.11.0 acoustics==0.2.6 pronouncing==0.2.0 datasets==2.14.6 deep-phonemizer==0.0.19 soundfile onnx==1.16.2 "ml_dtypes<0.5"  # newer onnx/onnxscript/ml_dtypes break with numpy<2 / torch 2.1
 # torch 2.1.2: newer torchaudio lacks set_audio_backend (used by torch_audiomentations)
 if [ "${TORCH_CPU:-0}" = 1 ]; then
   uv pip install -p $PY torch==2.1.2 torchaudio==2.1.2 --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple --index-strategy unsafe-best-match
