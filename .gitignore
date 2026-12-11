@@ -1,0 +1,8 @@
+.venv/
+data/
+data_download.log
+vendor/
+output/
+recordings/*.wav
+__pycache__/
+*.log
