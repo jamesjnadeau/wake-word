@@ -1,0 +1,35 @@
+model_name: "computer_please_help_me"
+target_phrase:
+  - "computer please help me"
+custom_negative_phrases:
+  - "computer"
+  - "please help me"
+  - "computer please"
+  - "help me"
+n_samples: 30000
+n_samples_val: 3000
+tts_batch_size: 100
+augmentation_batch_size: 32
+piper_sample_generator_path: "./vendor/piper-sample-generator"
+output_dir: "./output_gpu"
+rir_paths:
+  - "./data/mit_rirs"
+background_paths:
+  - "./data/audioset_16k"
+  - "./data/fma"
+background_paths_duplication_rate:
+  - 1
+  - 1
+false_positive_validation_data_path: "./data/validation_set_features.npy"
+augmentation_rounds: 2
+feature_data_files:
+  "ACAV100M_sample": "./data/openwakeword_features_ACAV100M_2000_hrs_16bit.npy"
+batch_n_per_class:
+  "ACAV100M_sample": 1024
+  "adversarial_negative": 50
+  "positive": 50
+model_type: "dnn"
+layer_size: 32
+steps: 50000
+max_negative_weight: 1500
+target_false_positives_per_hour: 0.2
