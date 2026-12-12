@@ -11,3 +11,11 @@ microwakeword/negative_datasets/
 microwakeword/generated_samples/
 microwakeword/generated_augmented_features/
 microwakeword/trained_models/
+recordings/
+microwakeword/real_pos/
+microwakeword/real_holdout/
+microwakeword/real_augmented_features/
+microwakeword/generated_slow*/
+microwakeword/generated_hard_negatives*/
+microwakeword/generated_negative_features*/
+microwakeword/phrase_check/

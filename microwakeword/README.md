@@ -2,7 +2,25 @@
 
 On-device (ESPHome `micro_wake_word`) model, e.g. for Home Assistant Voice PE (ESP32-S3).
 Separate from the openWakeWord model in `models/`. Files: `models/microwakeword/computer_please_help_me.{tflite,json}`.
-Current version: **v3** (retrained with keyword-permutation / truncation hard negatives). The first model (v1) is in git history (commit cfa65fb).
+Current version: **v4** (real-voice clips added). v1-v3 were synthetic-only; v1 is in git history (commit cfa65fb).
+## v4 (current): trained with real-voice clips
+
+v1-v3 were synthetic-only and did not respond to the owner real voice (v1 fired on 25% of 8 held-out real clips at its 0.88 cutoff). v4 adds recordings made on the Voice PE itself (HA `assist_pipeline` `debug_recording_dir`).
+
+- Real data (NOT in git, personal voice): 52 takes from the Voice PE; 5 dropped after a faster-whisper (base.en) transcript check; 47 trimmed to speech +-0.25 s (`transcribe.py`, `trim.py`). Split: 39 for training/validation, 8 held out and never seen by any model (every 6th clip).
+  Features: each real clip augmented 150x (train) with the same pipeline as the TTS positives (`make_features.py real`), sampling weight 6.
+- Slow TTS positives: 8,000 clips with length_scales 1.5-2.0 (`gen_slow.py`, `make_features.py slow`), weight 2. The real speech span is p50 2.0 s / p90 2.7 s vs 1.4 / 1.8 s for TTS; 25 of 47 real clips exceed the old 2.0 s window.
+- `clip_duration_ms` 3000. Hard-negative sets as v3 but set 2 at weight 4 (not 12). Training 4,832 s (~81 min), RTX 3060.
+
+### v4 results (clean protocol: 1.5 s leading silence, first 30 streaming outputs ignored)
+Held-out real clips (n=8, tiny sample): v4 fires on 6/8 (75%) at every cutoff 0.15-0.99. v1 25% (0.88) / 37.5% (0.30); v3 12.5%. Two held-out takes never fire (peak 0.00).
+Per-phrase on fresh TTS (100 clips each) at cutoff 0.97 / 0.88: computer please help me 100%/100%; computer please help (truncation) 17%/31%; compute her please help me 9%/13%; help computer please me 1%/8%; all other phrases 0%.
+Built-in ambient test (5.3 h): 0.56 FA/h at 0.99, 0.75 at 0.97, 1.3 at 0.87, 1.9 at 0.80. Truncation "computer please help" is worse than v3 on purpose: sensitivity to the real voice was the goal.
+**Start-up transient:** after a streaming reset v4 outputs 0.4-0.58 for ~9 outputs (~0.3 s), then <0.02. A cutoff <= 0.6 would fire on every model restart; the default 0.97 is immune. Checks that do not skip the warm-up (the old `check_phrases.py` with 0.5 s padding) report 100% at low cutoffs: use leading silence plus a skip.
+Manifest: cutoff 0.97, window 5, `tensor_arena_size` 29300 (measured minimum 26,966 B x 1.086). Not yet verified on a device.
+
+The sections below describe v1-v3 (history); their cutoff/arena values are superseded by the above.
+
 
 ```yaml
 micro_wake_word:

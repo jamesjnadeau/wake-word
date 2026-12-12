@@ -12,7 +12,10 @@ from microwakeword.audio.spectrograms import SpectrogramGeneration
 
 SETS = {"pos": ("generated_samples", "generated_augmented_features"),
         "neg": ("generated_hard_negatives", "generated_negative_features"),
-        "neg2": ("generated_hard_negatives2", "generated_negative_features2")}
+        "neg2": ("generated_hard_negatives2", "generated_negative_features2"),
+        "real": ("real_pos", "real_augmented_features"),
+        "slow": ("generated_slow", "generated_slow_features")}
+REP = {"real": {"train": 150, "validation": 30, "test": 10}}
 which = sys.argv[1:] or list(SETS)
 
 for key in which:
@@ -37,6 +40,6 @@ for key in which:
         name, rep, slide = {"training": ("train", 2, 10), "validation": ("validation", 1, 10), "testing": ("test", 1, 1)}[split]
         spec = SpectrogramGeneration(clips=clips, augmenter=augmenter, slide_frames=slide, step_ms=10)
         RaggedMmap.from_generator(out_dir=os.path.join(d, "wakeword_mmap"),
-                                  sample_generator=spec.spectrogram_generator(split=name, repeat=rep),
+                                  sample_generator=spec.spectrogram_generator(split=name, repeat=REP.get(key, {}).get(name, rep)),
                                   batch_size=100, verbose=True)
 print("FEATURES_DONE")

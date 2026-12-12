@@ -6,9 +6,9 @@ Goal: custom wake word **"computer please help me"** for Home Assistant. Two ind
 | Target | Files | Status |
 |---|---|---|
 | HA openWakeWord add-on | `models/computer_please_help_me.{tflite,onnx}` | Trained (GPU run: val recall 0.77, 4.4 FP/h at thr 0.5, bad). Synthetic check OK. **Not installed in HA** (agent had no access). Raise HA threshold ~0.7-0.8. |
-| Voice PE / ESPHome microWakeWord | `models/microwakeword/computer_please_help_me.{tflite,json}` | **v3 retrained** (permutation/truncation hard negatives). Built-in test: recall 90.4%, 0.19 FA/h at cutoff 0.80 (synthetic). Per-phrase: "the computer needs help please" 0%, "computer please help" 0%, held-out reorderings <=2%, weakest "compute her please help me" 8%. **Not run on a device.** v1 is in git history (cfa65fb). Details: `microwakeword/README.md`. |
+| Voice PE / ESPHome microWakeWord | `models/microwakeword/computer_please_help_me.{tflite,json}` | **v4**: trained with 47 real-voice clips recorded on the Voice PE (not in git). Held-out real clips: 6/8 fire (v1: 2/8). Manifest cutoff 0.97, arena 29300. **Not run on a device yet.** Start-up transient: keep cutoff >= 0.7. Details: `microwakeword/README.md`. |
 
-Decision made: microWakeWord retrained (v3, about 69 min on the RTX 3060 plus ~10 min data/features since the v1 data was reused); manifest cutoff 0.80, arena 28100. Remaining: real-device and real-voice testing (v3 is stricter than v1, expect some misses); openWakeWord model unchanged (weak).
+Decision made: v4 trained with real voice (recorded via HA assist_pipeline debug_recording_dir, pulled over Samba, transcript-checked with faster-whisper). Next: test v4 on the Voice PE; if misses persist record more clips (esp. slow/soft/far) and rerun `make_features.py real` + `train_cmd.sh`. Recordings live in `recordings/` (gitignored, personal voice). openWakeWord model unchanged (weak).
 No real-voice recordings exist (user declined recording); all numbers are synthetic-only. `scripts/record.py` records test clips if ever wanted.
 
 ## What is NOT in git (rebuild it)
