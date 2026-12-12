@@ -6,3 +6,8 @@ output/
 recordings/*.wav
 __pycache__/
 *.log
+microwakeword/.venv/
+microwakeword/negative_datasets/
+microwakeword/generated_samples/
+microwakeword/generated_augmented_features/
+microwakeword/trained_models/
