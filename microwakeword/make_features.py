@@ -11,7 +11,8 @@ from microwakeword.audio.clips import Clips
 from microwakeword.audio.spectrograms import SpectrogramGeneration
 
 SETS = {"pos": ("generated_samples", "generated_augmented_features"),
-        "neg": ("generated_hard_negatives", "generated_negative_features")}
+        "neg": ("generated_hard_negatives", "generated_negative_features"),
+        "neg2": ("generated_hard_negatives2", "generated_negative_features2")}
 which = sys.argv[1:] or list(SETS)
 
 for key in which:

@@ -1,10 +1,13 @@
-AUC 0.06755
-Cutoff 0.88: frr=0.0530; faph=0.000
-Cutoff 0.84: frr=0.0467; faph=0.187
-Cutoff 0.81: frr=0.0427; faph=0.375
-Cutoff 0.72: frr=0.0340; faph=0.562
-Cutoff 0.70: frr=0.0317; faph=0.937
-Cutoff 0.66: frr=0.0293; faph=1.312
-Cutoff 0.64: frr=0.0280; faph=1.500
-Cutoff 0.61: frr=0.0267; faph=1.875
-Cutoff 0.60: frr=0.0257; faph=2.000
+AUC 0.13588
+Cutoff 0.81: frr=0.1003; faph=0.000
+Cutoff 0.80: frr=0.0960; faph=0.187
+Cutoff 0.76: frr=0.0890; faph=0.375
+Cutoff 0.72: frr=0.0820; faph=0.562
+Cutoff 0.61: frr=0.0700; faph=0.750
+Cutoff 0.60: frr=0.0683; faph=0.937
+Cutoff 0.52: frr=0.0593; faph=1.125
+Cutoff 0.46: frr=0.0520; faph=1.312
+Cutoff 0.45: frr=0.0517; faph=1.500
+Cutoff 0.44: frr=0.0497; faph=1.687
+Cutoff 0.43: frr=0.0487; faph=1.875
+Cutoff 0.42: frr=0.0480; faph=2.000

@@ -11,7 +11,7 @@ path = sys.argv[1]
 stride = int(sys.argv[2]) if len(sys.argv) > 2 else 3
 win = int(sys.argv[3]) if len(sys.argv) > 3 else 5
 m = Model(path, stride=stride)
-cuts = [0.97, 0.95, 0.92, 0.88, 0.84, 0.81, 0.72, 0.60, 0.50]
+cuts = [0.97, 0.96, 0.92, 0.88, 0.84, 0.80, 0.72, 0.60, 0.50]
 
 def peaks(mmap_dir, limit=None):
     data = RaggedMmap(mmap_dir)
@@ -23,6 +23,7 @@ def peaks(mmap_dir, limit=None):
     return np.array(out)
 
 for label, d in [("hard negatives (near-miss phrases)", "generated_negative_features/testing/wakeword_mmap"),
+                 ("hard negatives 2 (permutations/truncations)", "generated_negative_features2/testing/wakeword_mmap"),
                  ("positives (held-out synthetic)", "generated_augmented_features/testing/wakeword_mmap")]:
     pk = peaks(d)
     print(f"\n{label}: n={len(pk)}")

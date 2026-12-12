@@ -7,7 +7,7 @@ from numpy.lib.stride_tricks import sliding_window_view
 from microwakeword.inference import Model
 
 path, root = sys.argv[1], sys.argv[2]
-cuts = [0.97, 0.88, 0.72, 0.50]
+cuts = [0.97, 0.96, 0.88, 0.80, 0.72, 0.50]
 pad = np.zeros(8000, np.int16)
 rows = []
 for d in sorted(glob.glob(os.path.join(root, "*"))):
