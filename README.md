@@ -10,3 +10,9 @@ scripts/train.sh              # generate -> augment -> train, config in config.y
 
 `scripts/record.py` is an optional recorder for real-voice test clips (`recordings/`).
 Trained models go in `models/`. In Home Assistant, copy the `.tflite` into `/share/openwakeword/`.
+
+## Project notes and agent skills
+- `docs/HANDOFF.md`: current state, what to rebuild on a new machine, open decision.
+- `docs/home-assistant-prompts.md`: prompts for an agent with Home Assistant access (openWakeWord add-on; Voice PE microWakeWord).
+- `skills/`: training procedures and pitfalls (Hermes skill format, plain markdown) for both frameworks.
+- `microwakeword/README.md`: how the ESPHome model was built and evaluated.

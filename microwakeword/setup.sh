@@ -9,5 +9,6 @@ PY=microwakeword/.venv/bin/python
 # audio-metadata fork unpins attrs (as in the upstream notebook)
 uv pip install -p $PY 'git+https://github.com/whatsnowplaying/audio-metadata@d4ebb238e6a401bb1a5aaaac60c9e2b3cb30929f'
 uv pip install -p $PY "tensorflow[and-cuda]>=2.18" -e ./vendor/microWakeWord
-uv pip install -p $PY soundfile scipy tqdm pyyaml
+# tensorboard: trainer crashes at step 500 without it; datasets<4: datasets 4 needs torchcodec to decode audio
+uv pip install -p $PY soundfile scipy tqdm pyyaml tensorboard "datasets<4" librosa
 echo MWW_SETUP_DONE
