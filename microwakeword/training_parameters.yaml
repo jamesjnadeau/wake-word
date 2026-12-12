@@ -1,0 +1,27 @@
+# microWakeWord training config for "computer please help me".
+# Based on vendor/microWakeWord/notebooks/basic_training_notebook.ipynb.
+# Deviations from the notebook: clip_duration_ms 1500 -> 2000 (phrase speech span p90=1.55 s, max=1.92 s),
+# extra hard-negative set (near-miss phrases), two training phases instead of one.
+window_step_ms: 10
+train_dir: trained_models/wakeword
+features:
+  - {features_dir: generated_augmented_features, sampling_weight: 2.0, penalty_weight: 1.0, truth: true, truncation_strategy: truncate_start, type: mmap}
+  - {features_dir: generated_negative_features, sampling_weight: 3.0, penalty_weight: 1.0, truth: false, truncation_strategy: truncate_start, type: mmap}
+  - {features_dir: negative_datasets/speech, sampling_weight: 10.0, penalty_weight: 1.0, truth: false, truncation_strategy: random, type: mmap}
+  - {features_dir: negative_datasets/dinner_party, sampling_weight: 10.0, penalty_weight: 1.0, truth: false, truncation_strategy: random, type: mmap}
+  - {features_dir: negative_datasets/no_speech, sampling_weight: 5.0, penalty_weight: 1.0, truth: false, truncation_strategy: random, type: mmap}
+  - {features_dir: negative_datasets/dinner_party_eval, sampling_weight: 0.0, penalty_weight: 1.0, truth: false, truncation_strategy: split, type: mmap}
+training_steps: [20000, 10000]
+positive_class_weight: [1, 1]
+negative_class_weight: [20, 40]
+learning_rates: [0.001, 0.0005]
+batch_size: 128
+time_mask_max_size: [0, 0]
+time_mask_count: [0, 0]
+freq_mask_max_size: [0, 0]
+freq_mask_count: [0, 0]
+eval_step_interval: 500
+clip_duration_ms: 2000
+target_minimization: 0.9
+minimization_metric: null
+maximization_metric: average_viable_recall
