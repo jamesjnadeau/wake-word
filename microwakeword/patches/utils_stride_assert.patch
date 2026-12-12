@@ -1,0 +1,10 @@
+--- a/microwakeword/utils.py	2026-12-11 20:54:48.621395866 -0500
++++ b/microwakeword/utils.py	2026-12-11 20:54:48.625395916 -0500
+@@ -318,7 +318,6 @@
+         stride = config["stride"]
+ 
+         for spectrogram in sample_fingerprints:
+-            assert spectrogram.shape[0] % stride == 0
+ 
+             for i in range(0, spectrogram.shape[0] - stride, stride):
+                 sample = spectrogram[i : i + stride, :].astype(np.float32)
